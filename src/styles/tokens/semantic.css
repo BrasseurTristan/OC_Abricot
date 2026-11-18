@@ -26,6 +26,11 @@
   --color-action-disabled-text: var(--grey-400);
   --color-focus-ring: var(--orange-main);
 
+  /* Navigation */
+  --color-nav-text: var(--orange-dark);
+  --color-nav-active-bg: var(--grey-950);
+  --color-nav-active-text: var(--white);
+
   /* Retours système */
   --color-danger: var(--red);
   --color-danger-bg: var(--red-light);

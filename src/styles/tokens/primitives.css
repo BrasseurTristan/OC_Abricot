@@ -65,6 +65,9 @@
   --radius-md: 0.625rem;
   --radius-full: 9999px;
 
+  /* Ombres */
+  --shadow-header: 0 4px 12px 1px rgb(0 0 0 / 0.02);
+
   /* Animations */
   --duration-fast: 120ms;
   --duration-normal: 200ms;

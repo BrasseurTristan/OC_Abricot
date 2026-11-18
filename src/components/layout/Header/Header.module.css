@@ -1,0 +1,113 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+  padding: var(--space-2) clamp(var(--space-4), 7vw, 6.25rem);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-header);
+}
+
+.logo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.navList {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 15.5rem;
+  min-height: 4.875rem;
+  border-radius: var(--radius-md);
+  color: var(--color-nav-text);
+  font-size: var(--text-md);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.navLink:hover,
+.active {
+  background: var(--color-nav-active-bg);
+  color: var(--color-nav-active-text);
+}
+
+.icon {
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.dashboard {
+  width: 1.5rem;
+  height: 1.5rem;
+  mask-image: url("/icons/dashboard.svg");
+}
+
+.folder {
+  width: 1.8125rem;
+  height: 1.4054rem;
+  mask-image: url("/icons/folder.svg");
+}
+
+.account {
+  display: flex;
+  border-radius: var(--radius-full);
+}
+
+.account:hover > span,
+.account:focus-visible > span {
+  background: var(--color-brand);
+  color: var(--color-text-inverse);
+}
+
+@media (max-width: 64rem) {
+  .navLink {
+    width: auto;
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (max-width: 40rem) {
+  .logo img {
+    width: 6.5rem;
+    height: auto;
+  }
+
+  .account > span {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: var(--text-xs);
+  }
+
+  .navList {
+    gap: var(--space-2);
+  }
+
+  .navLink {
+    min-height: 3rem;
+    padding-inline: var(--space-3);
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
