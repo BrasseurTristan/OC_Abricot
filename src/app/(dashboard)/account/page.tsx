@@ -3,9 +3,10 @@ import type { User } from "@/types";
 import styles from "./page.module.css";
 
 const account: User = {
-  firstName: "Amélie",
-  lastName: "Dupont",
+  id: "demo",
   email: "a.dupont@mail.com",
+  name: "Amélie Dupont",
+  createdAt: "2025-01-01T00:00:00.000Z",
 };
 
 export default function AccountPage() {

@@ -1,21 +1,26 @@
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { updateAccount } from "../actions/update-account";
 import type { User } from "@/types";
+import { updateAccount } from "../actions/update-account";
 import styles from "./AccountForm.module.css";
 
 type AccountFormProps = {
   account: User;
 };
 
+function splitName(name: string | null) {
+  const [firstName = "", ...rest] = (name ?? "").trim().split(/\s+/);
+  return { firstName, lastName: rest.join(" ") };
+}
+
 export function AccountForm({ account }: AccountFormProps) {
+  const { firstName, lastName } = splitName(account.name);
+
   return (
     <section className={styles.card}>
       <header className={styles.heading}>
         <h1 className={styles.title}>Mon compte</h1>
-        <p className={styles.subtitle}>
-          {account.firstName} {account.lastName}
-        </p>
+        <p className={styles.subtitle}>{account.name}</p>
       </header>
 
       <form action={updateAccount} className={styles.form}>
@@ -23,14 +28,14 @@ export function AccountForm({ account }: AccountFormProps) {
           <Input
             label="Nom"
             name="lastName"
-            defaultValue={account.lastName}
+            defaultValue={lastName}
             autoComplete="family-name"
             required
           />
           <Input
             label="Prénom"
             name="firstName"
-            defaultValue={account.firstName}
+            defaultValue={firstName}
             autoComplete="given-name"
             required
           />

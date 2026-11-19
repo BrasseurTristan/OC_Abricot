@@ -1,5 +1,6 @@
 export type User = {
-  firstName: string;
-  lastName: string;
+  id: string;
   email: string;
+  name: string | null;
+  createdAt: string;
 };

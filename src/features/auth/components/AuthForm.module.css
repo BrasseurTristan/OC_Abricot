@@ -55,3 +55,11 @@
   color: var(--color-text-strong);
   font-size: var(--text-sm);
 }
+
+.error {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
