@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { updateAccount } from "../actions/update-account";
-import type { Account } from "../types";
+import type { User } from "@/types";
 import styles from "./AccountForm.module.css";
 
 type AccountFormProps = {
-  account: Account;
+  account: User;
 };
 
 export function AccountForm({ account }: AccountFormProps) {
