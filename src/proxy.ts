@@ -12,13 +12,13 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLoggedIn = request.cookies.has(SESSION_COOKIE);
 
-  // if (!isLoggedIn && matches(pathname, PROTECTED_ROUTES)) {
-  //   return NextResponse.redirect(new URL("/login", request.url));
-  // }
+  if (!isLoggedIn && matches(pathname, PROTECTED_ROUTES)) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
 
-  // if (isLoggedIn && (pathname === "/" || matches(pathname, AUTH_ROUTES))) {
-  //   return NextResponse.redirect(new URL("/dashboard", request.url));
-  // }
+  if (isLoggedIn && (pathname === "/" || matches(pathname, AUTH_ROUTES))) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
 
   return NextResponse.next();
 }
