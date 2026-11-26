@@ -37,6 +37,23 @@
   gap: var(--space-6);
 }
 
+.error,
+.success {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.error {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
 .submit {
   align-self: flex-start;
 }
