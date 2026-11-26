@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Avatar } from "@/components/ui/Avatar";
+import type { ReactNode } from "react";
 import { NavLink } from "./NavLink";
 import styles from "./Header.module.css";
 
 type HeaderProps = {
-  userInitials: string;
+  userMenu: ReactNode;
 };
 
-export function Header({ userInitials }: HeaderProps) {
+export function Header({ userMenu }: HeaderProps) {
   return (
     <header className={styles.header}>
       <Link href="/dashboard" className={styles.logo}>
@@ -26,9 +26,7 @@ export function Header({ userInitials }: HeaderProps) {
         </ul>
       </nav>
 
-      <Link href="/account" className={styles.account} aria-label="Mon compte">
-        <Avatar initials={userInitials} size="lg" />
-      </Link>
+      {userMenu}
     </header>
   );
 }

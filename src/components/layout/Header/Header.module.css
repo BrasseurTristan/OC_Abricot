@@ -63,17 +63,6 @@
   mask-image: url("/icons/folder.svg");
 }
 
-.account {
-  display: flex;
-  border-radius: var(--radius-full);
-}
-
-.account:hover > span,
-.account:focus-visible > span {
-  background: var(--color-brand);
-  color: var(--color-text-inverse);
-}
-
 @media (max-width: 64rem) {
   .navLink {
     width: auto;
@@ -85,12 +74,6 @@
   .logo img {
     width: 6.5rem;
     height: auto;
-  }
-
-  .account > span {
-    width: 2.75rem;
-    height: 2.75rem;
-    font-size: var(--text-xs);
   }
 
   .navList {

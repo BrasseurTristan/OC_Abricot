@@ -1,18 +1,19 @@
+import { Suspense } from "react";
 import { AccountForm } from "@/features/account";
-import type { User } from "@/types";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import styles from "./page.module.css";
 
-const account: User = {
-  id: "demo",
-  email: "a.dupont@mail.com",
-  name: "Amélie Dupont",
-  createdAt: "2025-01-01T00:00:00.000Z",
-};
+async function CurrentAccountForm() {
+  const account = await getCurrentUser();
+  return <AccountForm account={account} />;
+}
 
 export default function AccountPage() {
   return (
     <main className={`container ${styles.page}`}>
-      <AccountForm account={account} />
+      <Suspense>
+        <CurrentAccountForm />
+      </Suspense>
     </main>
   );
 }
