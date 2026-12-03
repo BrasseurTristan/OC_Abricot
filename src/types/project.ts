@@ -16,6 +16,7 @@ export type Project = {
   description: string | null;
   owner: ProjectPerson;
   members: ProjectMember[];
+  userRole?: "ADMIN" | "CONTRIBUTOR" | null;
 };
 
 export type ProjectSummary = Project & {
