@@ -4,7 +4,6 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-full);
-  background: var(--color-brand-subtle);
   color: var(--color-text-strong);
   letter-spacing: var(--tracking-caption);
   text-transform: uppercase;
@@ -20,4 +19,12 @@
   width: 4.0625rem;
   height: 4.0625rem;
   font-size: var(--text-sm);
+}
+
+.brand {
+  background: var(--color-brand-subtle);
+}
+
+.neutral {
+  background: var(--color-avatar-neutral-bg);
 }
