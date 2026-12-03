@@ -49,6 +49,13 @@
   --color-status-done: var(--color-success);
   --color-status-done-bg: var(--color-success-bg);
 
+  /* Avatars */
+  --color-avatar-neutral-bg: var(--grey-200);
+
+  /* Progression */
+  --color-progress-track: var(--grey-200);
+  --color-progress-fill: var(--color-brand);
+
   /* IA */
   --color-ai-accent: var(--orange-main);
 }

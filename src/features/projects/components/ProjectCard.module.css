@@ -1,0 +1,108 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-14);
+  padding: 1.875rem 2.125rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.name {
+  color: var(--color-text);
+  font-size: var(--text-lg);
+}
+
+.description {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: auto;
+}
+
+.progressLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.progressValue {
+  color: var(--color-text);
+}
+
+.progressDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.track {
+  height: 0.4375rem;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-progress-track);
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-progress-fill);
+}
+
+.caption,
+.teamLabel {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.teamLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.owner {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+}
+
+.contributors {
+  display: flex;
+  align-items: center;
+}
+
+.contributors > li + li {
+  margin-left: calc(-1 * var(--space-2));
+}
+
+.stacked {
+  border: 1px solid var(--color-bg-surface);
+}
