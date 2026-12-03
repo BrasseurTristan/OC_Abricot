@@ -15,3 +15,5 @@ export const TASK_STATUS_TONES = {
   DONE: "success",
   CANCELLED: "neutral",
 } as const satisfies Record<TaskStatus, string>;
+
+export const TASK_FORM_STATUSES: TaskStatus[] = ["TODO", "IN_PROGRESS", "DONE"];
