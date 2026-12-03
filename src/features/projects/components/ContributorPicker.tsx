@@ -74,17 +74,24 @@ export function ContributorPicker({
     );
   }
 
+  const removed = initialSelected.filter((user) => !selected.some((item) => item.id === user.id));
+
   return (
-    <PersonPicker
-      label="Contributeurs"
-      name="contributors"
-      getValue={(user) => user.email}
-      selected={selected}
-      onToggle={toggle}
-      options={visibleResults}
-      query={query}
-      onQueryChange={setQuery}
-      hint={hint}
-    />
+    <>
+      <PersonPicker
+        label="Contributeurs"
+        name="contributors"
+        getValue={(user) => user.email}
+        selected={selected}
+        onToggle={toggle}
+        options={visibleResults}
+        query={query}
+        onQueryChange={setQuery}
+        hint={hint}
+      />
+      {removed.map((user) => (
+        <input key={user.id} type="hidden" name="removedContributors" value={user.id} />
+      ))}
+    </>
   );
 }

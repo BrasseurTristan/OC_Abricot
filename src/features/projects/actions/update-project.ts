@@ -23,6 +23,9 @@ export async function updateProject(
     .getAll("contributors")
     .filter((email): email is string => typeof email === "string")
     .map((email) => email.toLowerCase());
+  const removedIds = formData
+    .getAll("removedContributors")
+    .filter((id): id is string => typeof id === "string");
 
   const fail = (message: string): ProjectFormState => ({ status: "error", message });
 
@@ -65,7 +68,7 @@ export async function updateProject(
   const currentEmails = currentContributors.map((user) => user.email.toLowerCase());
   const toAdd = contributorEmails.filter((email) => !currentEmails.includes(email));
   const toRemove = currentContributors.filter(
-    (user) => !contributorEmails.includes(user.email.toLowerCase()),
+    (user) => removedIds.includes(user.id) && !contributorEmails.includes(user.email.toLowerCase()),
   );
 
   const failedChanges: string[] = [];
