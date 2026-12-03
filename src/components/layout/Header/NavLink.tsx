@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import styles from "./Header.module.css";
 
 type NavLinkProps = {
@@ -10,10 +11,7 @@ type NavLinkProps = {
   icon: "dashboard" | "folder";
 };
 
-export function NavLink({ href, label, icon }: NavLinkProps) {
-  const pathname = usePathname();
-  const isActive = pathname === href || pathname.startsWith(`${href}/`);
-
+function NavLinkView({ href, label, icon, isActive }: NavLinkProps & { isActive: boolean }) {
   return (
     <Link
       href={href}
@@ -23,5 +21,19 @@ export function NavLink({ href, label, icon }: NavLinkProps) {
       <span className={[styles.icon, styles[icon]].join(" ")} aria-hidden="true" />
       <span className={styles.label}>{label}</span>
     </Link>
+  );
+}
+
+function ActiveNavLink(props: NavLinkProps) {
+  const pathname = usePathname();
+  const isActive = pathname === props.href || pathname.startsWith(`${props.href}/`);
+  return <NavLinkView {...props} isActive={isActive} />;
+}
+
+export function NavLink(props: NavLinkProps) {
+  return (
+    <Suspense fallback={<NavLinkView {...props} isActive={false} />}>
+      <ActiveNavLink {...props} />
+    </Suspense>
   );
 }
