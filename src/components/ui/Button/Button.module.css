@@ -34,6 +34,11 @@
   background: var(--color-brand-subtle);
 }
 
+.brand {
+  background: var(--color-brand);
+  color: var(--color-text-inverse);
+}
+
 .button:disabled {
   background: var(--color-action-disabled-bg);
   border-color: transparent;

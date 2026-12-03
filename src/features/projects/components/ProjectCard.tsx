@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Avatar } from "@/components/ui/Avatar";
 import { Tag } from "@/components/ui/Tag";
 import { getInitials } from "@/lib/user/initials";
@@ -20,7 +21,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.heading}>
-        <h2 className={styles.name}>{project.name}</h2>
+        <h2 className={styles.name}>
+          <Link href={`/projects/${project.id}`} className={styles.link}>
+            {project.name}
+          </Link>
+        </h2>
         {project.description && <p className={styles.description}>{project.description}</p>}
       </div>
 

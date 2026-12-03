@@ -1,0 +1,11 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: 77.9375rem;
+  padding-block: 4.875rem 3.5rem;
+}
+
+.page > header {
+  margin-bottom: var(--space-4);
+}

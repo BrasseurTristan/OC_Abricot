@@ -62,6 +62,7 @@
 
   /* Rayons */
   --radius-sm: 0.25rem;
+  --radius-control: 0.5rem;
   --radius-md: 0.625rem;
   --radius-full: 9999px;
 

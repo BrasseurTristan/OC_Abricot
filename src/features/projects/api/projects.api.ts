@@ -1,9 +1,13 @@
 import "server-only";
-import { authFetch } from "@/lib/api/auth-fetch";
+import { authFetch, authFetchOrNotFound } from "@/lib/api/auth-fetch";
 import type { Project, ProjectSummary } from "@/types";
 
 type ProjectsResponse = {
   projects: Project[];
+};
+
+type ProjectResponse = {
+  project: Project;
 };
 
 type TasksResponse = {
@@ -22,4 +26,11 @@ async function summarize(project: Project): Promise<ProjectSummary> {
 export async function listProjectSummaries(): Promise<ProjectSummary[]> {
   const { projects } = await authFetch<ProjectsResponse>("/projects");
   return Promise.all(projects.map(summarize));
+}
+
+export async function getProject(projectId: string): Promise<Project> {
+  const { project } = await authFetchOrNotFound<ProjectResponse>(
+    `/projects/${encodeURIComponent(projectId)}`,
+  );
+  return project;
 }
