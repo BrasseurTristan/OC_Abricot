@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { CreateTaskButton } from "@/features/tasks";
 import type { Project } from "@/types";
 import styles from "./ProjectHeader.module.css";
 
@@ -9,6 +10,11 @@ type ProjectHeaderProps = {
 };
 
 export function ProjectHeader({ project }: ProjectHeaderProps) {
+  const members = [
+    project.owner,
+    ...project.members.map((member) => member.user).filter((user) => user.id !== project.owner.id),
+  ];
+
   return (
     <header className={styles.header}>
       <div className={styles.identity}>
@@ -27,9 +33,7 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
       </div>
 
       <div className={styles.actions}>
-        <Button type="button" className={styles.action}>
-          Créer une tâche
-        </Button>
+        <CreateTaskButton projectId={project.id} members={members} className={styles.action} />
         <Button type="button" variant="brand" className={`${styles.action} ${styles.ai}`}>
           <Image src="/icons/sparkle.svg" alt="" width={18.2961} height={18.2961} />
           IA
