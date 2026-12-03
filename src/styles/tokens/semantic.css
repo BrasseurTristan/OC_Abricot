@@ -52,6 +52,10 @@
   /* Avatars */
   --color-avatar-neutral-bg: var(--grey-200);
 
+  /* Tags */
+  --color-tag-neutral-bg: var(--grey-200);
+  --color-tag-neutral-text: var(--grey-600);
+
   /* Progression */
   --color-progress-track: var(--grey-200);
   --color-progress-fill: var(--color-brand);

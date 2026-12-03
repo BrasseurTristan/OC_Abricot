@@ -1,5 +1,5 @@
 import "server-only";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { SESSION_EXPIRED_PATH } from "@/lib/auth/constants";
 import { getSessionToken } from "@/lib/auth/session";
 import { apiFetch } from "./client";
@@ -19,6 +19,20 @@ export async function authFetch<T>(path: string, options: AuthFetchOptions = {})
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       redirect(SESSION_EXPIRED_PATH);
+    }
+    throw error;
+  }
+}
+
+export async function authFetchOrNotFound<T>(
+  path: string,
+  options: AuthFetchOptions = {},
+): Promise<T> {
+  try {
+    return await authFetch<T>(path, options);
+  } catch (error) {
+    if (error instanceof ApiError && (error.status === 403 || error.status === 404)) {
+      notFound();
     }
     throw error;
   }

@@ -4,8 +4,31 @@
   justify-content: center;
   padding: var(--space-1) var(--space-4);
   border-radius: var(--radius-full);
-  background: var(--color-brand-subtle);
-  color: var(--color-brand);
   font-size: var(--text-sm);
   white-space: nowrap;
+}
+
+.brand {
+  background: var(--color-brand-subtle);
+  color: var(--color-brand);
+}
+
+.neutral {
+  background: var(--color-tag-neutral-bg);
+  color: var(--color-tag-neutral-text);
+}
+
+.danger {
+  background: var(--color-status-todo-bg);
+  color: var(--color-status-todo);
+}
+
+.warning {
+  background: var(--color-status-in-progress-bg);
+  color: var(--color-status-in-progress);
+}
+
+.success {
+  background: var(--color-status-done-bg);
+  color: var(--color-status-done);
 }
