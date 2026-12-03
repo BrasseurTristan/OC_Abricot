@@ -6,11 +6,7 @@ import { apiFetch } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import { deleteSession, getSessionToken } from "@/lib/auth/session";
 import { isValidEmail } from "@/lib/validation/email";
-
-export type CreateProjectState = {
-  status: "success" | "error";
-  message: string;
-} | null;
+import type { ProjectFormState } from "./project-form-state";
 
 async function endSession(): Promise<never> {
   await deleteSession();
@@ -18,16 +14,16 @@ async function endSession(): Promise<never> {
 }
 
 export async function createProject(
-  _previousState: CreateProjectState,
+  _previousState: ProjectFormState,
   formData: FormData,
-): Promise<CreateProjectState> {
+): Promise<ProjectFormState> {
   const name = String(formData.get("name") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
   const contributors = formData
     .getAll("contributors")
     .filter((email): email is string => typeof email === "string");
 
-  const fail = (message: string): CreateProjectState => ({ status: "error", message });
+  const fail = (message: string): ProjectFormState => ({ status: "error", message });
 
   if (name.length < 2 || name.length > 100) {
     return fail("Le titre doit contenir entre 2 et 100 caractères.");

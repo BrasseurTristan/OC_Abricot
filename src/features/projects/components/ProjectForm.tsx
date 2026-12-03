@@ -3,34 +3,46 @@
 import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { createProject, type CreateProjectState } from "../actions/create-project";
+import type { Project } from "@/types";
+import { createProject } from "../actions/create-project";
+import type { ProjectFormState } from "../actions/project-form-state";
+import { updateProject } from "../actions/update-project";
 import { ContributorPicker } from "./ContributorPicker";
-import styles from "./CreateProjectForm.module.css";
+import styles from "./ProjectForm.module.css";
 
-type CreateProjectFormProps = {
+type ProjectFormProps = {
   titleId: string;
-  onCreated: () => void;
+  onDone: () => void;
+  project?: Project;
 };
 
-export function CreateProjectForm({ titleId, onCreated }: CreateProjectFormProps) {
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
+export function ProjectForm({ titleId, onDone, project }: ProjectFormProps) {
+  const [name, setName] = useState(project?.name ?? "");
+  const [description, setDescription] = useState(project?.description ?? "");
   const [state, formAction, isPending] = useActionState(
-    async (previousState: CreateProjectState, formData: FormData) => {
-      const result = await createProject(previousState, formData);
-      if (result?.status === "success") onCreated();
+    async (previousState: ProjectFormState, formData: FormData) => {
+      const result = project
+        ? await updateProject(project.id, previousState, formData)
+        : await createProject(previousState, formData);
+      if (result?.status === "success") onDone();
       return result;
     },
     null,
   );
 
+  const contributors = project
+    ? project.members.map((member) => member.user).filter((user) => user.id !== project.owner.id)
+    : [];
   const canSubmit = name.trim() !== "" && description.trim() !== "" && !isPending;
+
+  let submitLabel = project ? "Enregistrer" : "Ajouter un projet";
+  if (isPending) submitLabel = project ? "Enregistrement…" : "Création…";
 
   return (
     <form action={formAction} className={styles.form} noValidate>
       <div className={styles.body}>
         <h2 id={titleId} className={styles.title}>
-          Créer un projet
+          {project ? "Modifier un projet" : "Créer un projet"}
         </h2>
         <div className={styles.fields}>
           <Input
@@ -52,7 +64,10 @@ export function CreateProjectForm({ titleId, onCreated }: CreateProjectFormProps
             autoComplete="off"
             required
           />
-          <ContributorPicker />
+          <ContributorPicker
+            initialSelected={contributors}
+            excludedIds={project ? [project.owner.id] : []}
+          />
         </div>
       </div>
 
@@ -63,7 +78,7 @@ export function CreateProjectForm({ titleId, onCreated }: CreateProjectFormProps
       )}
 
       <Button type="submit" className={styles.submit} disabled={!canSubmit}>
-        {isPending ? "Création…" : "Ajouter un projet"}
+        {submitLabel}
       </Button>
     </form>
   );

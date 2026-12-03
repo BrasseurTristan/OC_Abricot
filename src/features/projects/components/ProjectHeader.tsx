@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { CreateTaskButton } from "@/features/tasks";
 import type { Project } from "@/types";
+import { EditProjectButton } from "./EditProjectButton";
 import styles from "./ProjectHeader.module.css";
 
 type ProjectHeaderProps = {
@@ -24,9 +25,9 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
         <div className={styles.heading}>
           <div className={styles.titleRow}>
             <h1 className={styles.title}>{project.name}</h1>
-            <button type="button" className={styles.edit}>
-              Modifier
-            </button>
+            {project.userRole === "ADMIN" && (
+              <EditProjectButton project={project} className={styles.edit} />
+            )}
           </div>
           {project.description && <p className={styles.description}>{project.description}</p>}
         </div>

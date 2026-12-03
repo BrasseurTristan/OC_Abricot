@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
-import { CreateProjectForm } from "./CreateProjectForm";
+import { ProjectForm } from "./ProjectForm";
 
 export function CreateProjectButton() {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,7 +15,7 @@ export function CreateProjectButton() {
         + Créer un projet
       </Button>
       <Modal open={isOpen} onClose={() => setIsOpen(false)} labelledBy={titleId}>
-        <CreateProjectForm titleId={titleId} onCreated={() => setIsOpen(false)} />
+        <ProjectForm titleId={titleId} onDone={() => setIsOpen(false)} />
       </Modal>
     </>
   );

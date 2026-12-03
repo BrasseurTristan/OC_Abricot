@@ -11,8 +11,16 @@ type SearchResponse = {
   users: ProjectPerson[];
 };
 
-export function ContributorPicker() {
-  const [selected, setSelected] = useState<ProjectPerson[]>([]);
+type ContributorPickerProps = {
+  initialSelected?: ProjectPerson[];
+  excludedIds?: string[];
+};
+
+export function ContributorPicker({
+  initialSelected = [],
+  excludedIds = [],
+}: ContributorPickerProps) {
+  const [selected, setSelected] = useState<ProjectPerson[]>(initialSelected);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<ProjectPerson[]>([]);
   const [searchedQuery, setSearchedQuery] = useState("");
@@ -46,7 +54,8 @@ export function ContributorPicker() {
   }, [canSearch, trimmedQuery]);
 
   const isSearching = canSearch && searchedQuery !== trimmedQuery;
-  const visibleResults = canSearch && !isSearching ? results : [];
+  const visibleResults =
+    canSearch && !isSearching ? results.filter((user) => !excludedIds.includes(user.id)) : [];
 
   let hint = "";
   if (!canSearch) {
