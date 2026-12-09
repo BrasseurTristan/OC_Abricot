@@ -39,13 +39,6 @@
   font-size: var(--text-sm);
 }
 
-.iconButton {
-  display: inline-flex;
-  flex-shrink: 0;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-}
-
 .meta {
   display: flex;
   flex-wrap: wrap;

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { CreateTaskButton } from "@/features/tasks";
 import type { Project } from "@/types";
+import { getProjectMembers } from "../project-members";
 import { EditProjectButton } from "./EditProjectButton";
 import styles from "./ProjectHeader.module.css";
 
@@ -11,10 +12,7 @@ type ProjectHeaderProps = {
 };
 
 export function ProjectHeader({ project }: ProjectHeaderProps) {
-  const members = [
-    project.owner,
-    ...project.members.map((member) => member.user).filter((user) => user.id !== project.owner.id),
-  ];
+  const members = getProjectMembers(project);
 
   return (
     <header className={styles.header}>

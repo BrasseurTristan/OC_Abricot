@@ -4,63 +4,23 @@ import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { authFetch } from "@/lib/api/auth-fetch";
 import { ApiError } from "@/lib/api/errors";
-import type { TaskStatus } from "@/types";
-import { TASK_FORM_STATUSES } from "../task-status";
-
-export type CreateTaskState = {
-  status: "success" | "error";
-  message: string;
-} | null;
+import { readTaskForm, type TaskFormState } from "./task-form-data";
 
 type CreatedTaskResponse = {
   task: { id: string };
 };
 
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-
-function isValidDay(value: string) {
-  return DATE_PATTERN.test(value) && !Number.isNaN(new Date(value).getTime());
-}
-
-function isFormStatus(value: string): value is TaskStatus {
-  return (TASK_FORM_STATUSES as string[]).includes(value);
-}
-
 export async function createTask(
   projectId: string,
-  _previousState: CreateTaskState,
+  _previousState: TaskFormState,
   formData: FormData,
-): Promise<CreateTaskState> {
-  const title = String(formData.get("title") ?? "").trim();
-  const description = String(formData.get("description") ?? "").trim();
-  const dueDate = String(formData.get("dueDate") ?? "");
-  const status = String(formData.get("status") ?? "TODO");
-  const assigneeIds = formData
-    .getAll("assigneeIds")
-    .filter((id): id is string => typeof id === "string" && id !== "");
+): Promise<TaskFormState> {
+  const values = readTaskForm(formData);
+  const fail = (message: string): TaskFormState => ({ status: "error", message });
 
-  const fail = (message: string): CreateTaskState => ({ status: "error", message });
+  if ("error" in values) return fail(values.error);
 
-  if (title.length < 2 || title.length > 200) {
-    return fail("Le titre doit contenir entre 2 et 200 caractères.");
-  }
-
-  if (description === "") {
-    return fail("Veuillez saisir une description.");
-  }
-
-  if (description.length > 1000) {
-    return fail("La description ne peut pas dépasser 1000 caractères.");
-  }
-
-  if (!isValidDay(dueDate)) {
-    return fail("Veuillez choisir une date d'échéance valide.");
-  }
-
-  if (!isFormStatus(status)) {
-    return fail("Le statut choisi est invalide.");
-  }
-
+  const { title, description, dueDate, status, assigneeIds } = values;
   const tasksPath = `/projects/${encodeURIComponent(projectId)}/tasks`;
   let taskId: string;
 

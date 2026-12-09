@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import type { ProjectPerson } from "@/types";
-import { CreateTaskForm } from "./CreateTaskForm";
+import { TaskForm } from "./TaskForm";
 
 type CreateTaskButtonProps = {
   projectId: string;
@@ -22,11 +22,11 @@ export function CreateTaskButton({ projectId, members, className }: CreateTaskBu
         Créer une tâche
       </Button>
       <Modal open={isOpen} onClose={() => setIsOpen(false)} labelledBy={titleId}>
-        <CreateTaskForm
+        <TaskForm
           projectId={projectId}
           members={members}
           titleId={titleId}
-          onCreated={() => setIsOpen(false)}
+          onDone={() => setIsOpen(false)}
         />
       </Modal>
     </>

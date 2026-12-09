@@ -2,16 +2,18 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
-import type { Task, TaskStatus } from "@/types";
+import type { ProjectPerson, Task, TaskStatus } from "@/types";
 import { TASK_STATUS_LABELS, TASK_STATUSES } from "../task-status";
 import { TaskCard } from "./TaskCard";
 import styles from "./TaskBoard.module.css";
 
 type TaskBoardProps = {
   tasks: Task[];
+  projectId: string;
+  members: ProjectPerson[];
 };
 
-export function TaskBoard({ tasks }: TaskBoardProps) {
+export function TaskBoard({ tasks, projectId, members }: TaskBoardProps) {
   const [status, setStatus] = useState<TaskStatus | "">("");
   const [query, setQuery] = useState("");
   const titleId = useId();
@@ -112,7 +114,7 @@ export function TaskBoard({ tasks }: TaskBoardProps) {
         <ul className={styles.list}>
           {visibleTasks.map((task) => (
             <li key={task.id}>
-              <TaskCard task={task} />
+              <TaskCard task={task} projectId={projectId} members={members} />
             </li>
           ))}
         </ul>

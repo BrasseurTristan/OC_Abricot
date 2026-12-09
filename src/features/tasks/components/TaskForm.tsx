@@ -6,35 +6,47 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { PersonPicker } from "@/components/ui/PersonPicker";
 import { Tag } from "@/components/ui/Tag";
-import type { ProjectPerson, TaskStatus } from "@/types";
-import { createTask, type CreateTaskState } from "../actions/create-task";
+import type { ProjectPerson, Task, TaskStatus } from "@/types";
+import { createTask } from "../actions/create-task";
+import type { TaskFormState } from "../actions/task-form-data";
+import { updateTask } from "../actions/update-task";
 import { TASK_FORM_STATUSES, TASK_STATUS_LABELS, TASK_STATUS_TONES } from "../task-status";
-import styles from "./CreateTaskForm.module.css";
+import styles from "./TaskForm.module.css";
 
-type CreateTaskFormProps = {
+type TaskFormProps = {
   projectId: string;
   members: ProjectPerson[];
   titleId: string;
-  onCreated: () => void;
+  onDone: () => void;
+  task?: Task;
 };
 
-export function CreateTaskForm({ projectId, members, titleId, onCreated }: CreateTaskFormProps) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [dueDate, setDueDate] = useState("");
-  const [status, setStatus] = useState<TaskStatus>("TODO");
-  const [assignees, setAssignees] = useState<ProjectPerson[]>([]);
+export function TaskForm({ projectId, members, titleId, onDone, task }: TaskFormProps) {
+  const [title, setTitle] = useState(task?.title ?? "");
+  const [description, setDescription] = useState(task?.description ?? "");
+  const [dueDate, setDueDate] = useState(task?.dueDate?.slice(0, 10) ?? "");
+  const [status, setStatus] = useState<TaskStatus>(task?.status ?? "TODO");
+  const [assignees, setAssignees] = useState<ProjectPerson[]>(
+    task?.assignees.map((assignee) => assignee.user) ?? [],
+  );
   const [query, setQuery] = useState("");
   const dueDateId = useId();
   const statusLabelId = useId();
   const [state, formAction, isPending] = useActionState(
-    async (previousState: CreateTaskState, formData: FormData) => {
-      const result = await createTask(projectId, previousState, formData);
-      if (result?.status === "success") onCreated();
+    async (previousState: TaskFormState, formData: FormData) => {
+      const result = task
+        ? await updateTask(projectId, task.id, previousState, formData)
+        : await createTask(projectId, previousState, formData);
+      if (result?.status === "success") onDone();
       return result;
     },
     null,
   );
+
+  const statuses =
+    task && !TASK_FORM_STATUSES.includes(task.status)
+      ? [...TASK_FORM_STATUSES, task.status]
+      : TASK_FORM_STATUSES;
 
   const search = query.trim().toLowerCase();
   const options = members.filter(
@@ -52,6 +64,9 @@ export function CreateTaskForm({ projectId, members, titleId, onCreated }: Creat
     );
   }
 
+  let submitLabel = task ? "Enregistrer" : "+ Ajouter une tâche";
+  if (isPending) submitLabel = task ? "Enregistrement…" : "Création…";
+
   const canSubmit =
     title.trim() !== "" && description.trim() !== "" && dueDate !== "" && !isPending;
 
@@ -59,7 +74,7 @@ export function CreateTaskForm({ projectId, members, titleId, onCreated }: Creat
     <form action={formAction} className={styles.form} noValidate>
       <div className={styles.body}>
         <h2 id={titleId} className={styles.title}>
-          Créer une tâche
+          {task ? "Modifier une tâche" : "Créer une tâche"}
         </h2>
         <div className={styles.fields}>
           <Input
@@ -123,7 +138,7 @@ export function CreateTaskForm({ projectId, members, titleId, onCreated }: Creat
               Statut :
             </span>
             <div className={styles.statuses}>
-              {TASK_FORM_STATUSES.map((value) => (
+              {statuses.map((value) => (
                 <label key={value} className={styles.statusOption}>
                   <input
                     type="radio"
@@ -148,7 +163,7 @@ export function CreateTaskForm({ projectId, members, titleId, onCreated }: Creat
       )}
 
       <Button type="submit" className={styles.submit} disabled={!canSubmit}>
-        {isPending ? "Création…" : "+ Ajouter une tâche"}
+        {submitLabel}
       </Button>
     </form>
   );

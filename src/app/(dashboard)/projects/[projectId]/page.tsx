@@ -1,5 +1,10 @@
 import { Suspense } from "react";
-import { getProject, ProjectContributors, ProjectHeader } from "@/features/projects";
+import {
+  getProject,
+  getProjectMembers,
+  ProjectContributors,
+  ProjectHeader,
+} from "@/features/projects";
 import { listProjectTasks, TaskBoard } from "@/features/tasks";
 import styles from "./page.module.css";
 
@@ -15,7 +20,7 @@ async function ProjectDetails({
     <>
       <ProjectHeader project={project} />
       <ProjectContributors project={project} />
-      <TaskBoard tasks={tasks} />
+      <TaskBoard tasks={tasks} projectId={project.id} members={getProjectMembers(project)} />
     </>
   );
 }

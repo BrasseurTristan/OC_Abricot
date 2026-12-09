@@ -5,8 +5,9 @@ import { useId, useState } from "react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Tag } from "@/components/ui/Tag";
 import { getInitials } from "@/lib/user/initials";
-import type { Task } from "@/types";
+import type { ProjectPerson, Task } from "@/types";
 import { TASK_STATUS_LABELS, TASK_STATUS_TONES } from "../task-status";
+import { TaskActions } from "./TaskActions";
 import styles from "./TaskCard.module.css";
 
 const dueDateFormat = new Intl.DateTimeFormat("fr-FR", {
@@ -24,9 +25,11 @@ const commentDateFormat = new Intl.DateTimeFormat("fr-FR", {
 
 type TaskCardProps = {
   task: Task;
+  projectId: string;
+  members: ProjectPerson[];
 };
 
-export function TaskCard({ task }: TaskCardProps) {
+export function TaskCard({ task, projectId, members }: TaskCardProps) {
   const [showComments, setShowComments] = useState(false);
   const commentsId = useId();
 
@@ -40,9 +43,7 @@ export function TaskCard({ task }: TaskCardProps) {
           </div>
           {task.description && <p className={styles.description}>{task.description}</p>}
         </div>
-        <button type="button" className={styles.iconButton} aria-label="Actions de la tâche">
-          <Image src="/icons/more.svg" alt="" width={57} height={57} />
-        </button>
+        <TaskActions task={task} projectId={projectId} members={members} />
       </div>
 
       {task.dueDate && (
