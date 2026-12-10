@@ -1,0 +1,32 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  max-width: 76.125rem;
+  padding-block: 5.75rem 4.75rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.title {
+  color: var(--color-text);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+}
+
+.subtitle {
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+}

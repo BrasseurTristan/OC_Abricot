@@ -26,3 +26,10 @@ export type Task = {
   assignees: TaskAssignee[];
   comments: TaskComment[];
 };
+
+export type AssignedTask = Task & {
+  project: {
+    id: string;
+    name: string;
+  };
+};
