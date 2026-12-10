@@ -12,7 +12,7 @@ export async function deleteTask(projectId: string, taskId: string): Promise<Tas
   try {
     await authFetch(
       `/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`,
-      { method: "DELETE" },
+      { method: "PUT", body: { status: "CANCELLED" } },
     );
   } catch (error) {
     unstable_rethrow(error);

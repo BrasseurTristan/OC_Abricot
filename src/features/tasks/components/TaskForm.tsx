@@ -10,7 +10,7 @@ import type { ProjectPerson, Task, TaskStatus } from "@/types";
 import { createTask } from "../actions/create-task";
 import type { TaskFormState } from "../actions/task-form-data";
 import { updateTask } from "../actions/update-task";
-import { TASK_FORM_STATUSES, TASK_STATUS_LABELS, TASK_STATUS_TONES } from "../task-status";
+import { TASK_STATUS_LABELS, TASK_STATUS_TONES, TASK_STATUSES } from "../task-status";
 import styles from "./TaskForm.module.css";
 
 type TaskFormProps = {
@@ -42,11 +42,6 @@ export function TaskForm({ projectId, members, titleId, onDone, task }: TaskForm
     },
     null,
   );
-
-  const statuses =
-    task && !TASK_FORM_STATUSES.includes(task.status)
-      ? [...TASK_FORM_STATUSES, task.status]
-      : TASK_FORM_STATUSES;
 
   const search = query.trim().toLowerCase();
   const options = members.filter(
@@ -138,7 +133,7 @@ export function TaskForm({ projectId, members, titleId, onDone, task }: TaskForm
               Statut :
             </span>
             <div className={styles.statuses}>
-              {statuses.map((value) => (
+              {TASK_STATUSES.map((value) => (
                 <label key={value} className={styles.statusOption}>
                   <input
                     type="radio"

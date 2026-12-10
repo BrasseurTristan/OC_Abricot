@@ -17,5 +17,7 @@ export async function listProjectTasks(projectId: string): Promise<Task[]> {
   const { tasks } = await authFetchOrNotFound<TasksResponse>(
     `/projects/${encodeURIComponent(projectId)}/tasks`,
   );
-  return tasks.toSorted((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority]);
+  return tasks
+    .filter((task) => task.status !== "CANCELLED")
+    .toSorted((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority]);
 }
