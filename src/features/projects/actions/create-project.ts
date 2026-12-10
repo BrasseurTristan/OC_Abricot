@@ -46,12 +46,15 @@ export async function createProject(
     return endSession();
   }
 
+  let projectId: string;
+
   try {
-    await apiFetch("/projects", {
+    const { project } = await apiFetch<{ project: { id: string } }>("/projects", {
       method: "POST",
       token,
       body: { name, description, contributors },
     });
+    projectId = project.id;
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       return endSession();
@@ -63,5 +66,5 @@ export async function createProject(
   }
 
   revalidatePath("/projects");
-  return { status: "success", message: "Projet créé." };
+  redirect(`/projects/${projectId}`);
 }
