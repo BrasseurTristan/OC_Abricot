@@ -21,7 +21,3 @@ L'application est disponible sur [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Build de production                   |
 | `npm run start` | Lance le build de production          |
 | `npm run lint`  | Vérifie le code avec ESLint           |
-
-## Architecture
-
-Voir [ARCHITECTURE.md](./ARCHITECTURE.md).
