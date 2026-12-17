@@ -27,6 +27,10 @@ export function sanitizeTask(value: unknown): GeneratedTask | null {
   if (!title) {
     return null;
   }
+  
+  if (title.length < 2) {
+    return null;
+  }
 
   return {
     title,
