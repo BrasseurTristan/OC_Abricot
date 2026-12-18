@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { AiAssistantButton } from "@/features/ai-assistant";
 import { CreateTaskButton } from "@/features/tasks";
 import type { Project } from "@/types";
 import { getProjectMembers } from "../project-members";
@@ -33,10 +33,7 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
 
       <div className={styles.actions}>
         <CreateTaskButton projectId={project.id} members={members} className={styles.action} />
-        <Button type="button" variant="brand" className={`${styles.action} ${styles.ai}`}>
-          <Image src="/icons/sparkle.svg" alt="" width={18.2961} height={18.2961} />
-          IA
-        </Button>
+        <AiAssistantButton projectId={project.id} className={`${styles.action} ${styles.ai}`} />
       </div>
     </header>
   );

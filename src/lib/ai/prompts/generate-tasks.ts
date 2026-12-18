@@ -1,7 +1,6 @@
 import type { AiMessage, GeneratedTask } from "@/types";
 
 const SYSTEM_PROMPT = `Tu es un chef de projet. Tu découpes un besoin en tâches concrètes et actionnables pour une équipe de développement.
-
 Règles :
 - Propose entre 3 et 8 tâches, sauf si l'utilisateur demande un autre nombre.
 - Titre court (moins de 80 caractères), qui commence par un verbe à l'infinitif.

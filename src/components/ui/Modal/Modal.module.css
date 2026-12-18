@@ -41,3 +41,7 @@
     right: var(--space-5);
   }
 }
+
+.content.flush {
+  padding: 0;
+}

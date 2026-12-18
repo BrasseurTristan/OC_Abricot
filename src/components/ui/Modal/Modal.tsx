@@ -8,10 +8,11 @@ type ModalProps = {
   open: boolean;
   onClose: () => void;
   labelledBy: string;
+  flush?: boolean;
   children: React.ReactNode;
 };
 
-export function Modal({ open, onClose, labelledBy, children }: ModalProps) {
+export function Modal({ open, onClose, labelledBy, flush = false, children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export function Modal({ open, onClose, labelledBy, children }: ModalProps) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className={styles.content}>
+      <div className={flush ? `${styles.content} ${styles.flush}` : styles.content}>
         <button type="button" className={styles.close} aria-label="Fermer" onClick={onClose}>
           <Image src="/icons/close.svg" alt="" width={14.3339} height={14.3339} />
         </button>

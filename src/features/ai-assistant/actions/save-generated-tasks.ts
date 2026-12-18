@@ -9,6 +9,7 @@ import type { GeneratedTask } from "@/types";
 export type SaveGeneratedTasksResult = {
   status: "success" | "error";
   message: string;
+  created: number;
 };
 
 function countTasks(count: number) {
@@ -24,7 +25,7 @@ export async function saveGeneratedTasks(
     : [];
 
   if (validTasks.length === 0) {
-    return { status: "error", message: "Aucune tâche à enregistrer." };
+    return { status: "error", message: "Aucune tâche à enregistrer.", created: 0 };
   }
 
   const tasksPath = `/projects/${encodeURIComponent(projectId)}/tasks`;
@@ -45,15 +46,16 @@ export async function saveGeneratedTasks(
   }
 
   if (created === validTasks.length) {
-    return { status: "success", message: `${countTasks(created)} ajoutée${created > 1 ? "s" : ""} au projet.` };
+    return { status: "success", message: `${countTasks(created)} ajoutée${created > 1 ? "s" : ""} au projet.`, created };
   }
 
   if (created === 0) {
-    return { status: "error", message: "Enregistrement impossible pour le moment. Réessayez plus tard." };
+    return { status: "error", message: "Enregistrement impossible pour le moment. Réessayez plus tard.", created };
   }
 
   return {
     status: "error",
     message: `${countTasks(created)} sur ${validTasks.length} enregistrée${created > 1 ? "s" : ""}, les autres n'ont pas pu être ajoutées.`,
+    created,
   };
 }
