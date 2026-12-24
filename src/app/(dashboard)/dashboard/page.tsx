@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CreateProjectButton } from "@/features/projects";
 import { AssignedTasks, listAssignedTasks } from "@/features/tasks";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "Tableau de bord",
+};
 
 async function Greeting() {
   const user = await getCurrentUser();

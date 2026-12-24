@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 import { Suspense } from "react";
 import {
   getProject,
@@ -8,6 +10,19 @@ import {
 import { listProjectTasks, TaskBoard } from "@/features/tasks";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import styles from "./page.module.css";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/projects/[projectId]">): Promise<Metadata> {
+  const { projectId } = await params;
+  try {
+    const project = await getProject(projectId);
+    return { title: project.name };
+  } catch (error) {
+    unstable_rethrow(error);
+    return { title: "Projet" };
+  }
+}
 
 async function ProjectDetails({
   params,

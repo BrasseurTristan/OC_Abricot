@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CreateProjectButton, listProjectSummaries, ProjectList } from "@/features/projects";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "Mes projets",
+};
 
 async function CurrentProjects() {
   const projects = await listProjectSummaries();

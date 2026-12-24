@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { authFetch, authFetchOrNotFound } from "@/lib/api/auth-fetch";
 import type { Project, ProjectSummary } from "@/types";
 
@@ -28,9 +29,9 @@ export async function listProjectSummaries(): Promise<ProjectSummary[]> {
   return Promise.all(projects.map(summarize));
 }
 
-export async function getProject(projectId: string): Promise<Project> {
+export const getProject = cache(async (projectId: string): Promise<Project> => {
   const { project } = await authFetchOrNotFound<ProjectResponse>(
     `/projects/${encodeURIComponent(projectId)}`,
   );
   return project;
-}
+});

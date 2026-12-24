@@ -14,7 +14,10 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Abricot",
+  title: {
+    default: "Abricot",
+    template: "%s | Abricot",
+  },
   description: "SaaS de gestion de tâches boosté à l'IA",
 };
 
