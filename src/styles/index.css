@@ -1,4 +1,4 @@
-@layer reset, tokens, base, utilities;
+@layer reset, tokens, base, components, utilities;
 
 @import "./base/reset.css" layer(reset);
 @import "./tokens/primitives.css" layer(tokens);
