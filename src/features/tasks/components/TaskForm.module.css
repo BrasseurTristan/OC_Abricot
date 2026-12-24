@@ -52,7 +52,7 @@
 }
 
 .date:focus {
-  border-color: var(--color-brand-accent);
+  border-color: var(--color-focus-ring);
   outline: none;
 }
 
@@ -93,17 +93,15 @@
 
 .statusOption > span {
   border: 1px solid transparent;
-  opacity: 0.55;
-  transition: opacity var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
 .statusOption:hover > span {
-  opacity: 0.8;
+  border-color: var(--color-border);
 }
 
 .statusOption > input:checked + span {
   border-color: currentColor;
-  opacity: 1;
 }
 
 .statusOption > input:focus-visible + span {

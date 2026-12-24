@@ -109,7 +109,7 @@
 
 .select:focus,
 .search:focus {
-  border-color: var(--color-brand-accent);
+  border-color: var(--color-focus-ring);
   outline: none;
 }
 

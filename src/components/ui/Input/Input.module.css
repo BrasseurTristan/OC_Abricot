@@ -23,10 +23,10 @@
 }
 
 .input::placeholder {
-  color: var(--color-text-disabled);
+  color: var(--color-text-muted);
 }
 
 .input:focus {
-  border-color: var(--color-brand-accent);
+  border-color: var(--color-focus-ring);
   outline: none;
 }
