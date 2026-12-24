@@ -43,3 +43,5 @@ Sans les variables `AI_*`, l'application fonctionne normalement : seul l'assista
 Sur la page d'un projet, le bouton « IA » génère des tâches à partir d'une description libre. Les propositions peuvent être modifiées, supprimées ou affinées par un nouveau message avant d'être ajoutées au projet.
 
 Le fournisseur par défaut est [Groq](https://console.groq.com), avec le modèle `openai/gpt-oss-20b`. Une clé gratuite se crée dans [la console Groq](https://console.groq.com/keys). Elle reste côté serveur et n'est jamais envoyée au navigateur.
+
+Pour changer de fournisseur ou de modèle, vérifier que l'API est compatible avec celle d'OpenAI et que le modèle accepte `reasoning_effort` et les réponses au format `json_schema`.
