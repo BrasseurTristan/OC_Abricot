@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState } from "react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Tag } from "@/components/ui/Tag";
 import { getInitials } from "@/lib/user/initials";
-import type { ProjectPerson, Task } from "@/types";
+import type { ProjectPerson, Task, User } from "@/types";
 import { TASK_STATUS_LABELS, TASK_STATUS_TONES } from "../task-status";
 import { TaskActions } from "./TaskActions";
+import { TaskComments } from "./TaskComments";
 import styles from "./TaskCard.module.css";
 
 const dueDateFormat = new Intl.DateTimeFormat("fr-FR", {
@@ -16,23 +16,14 @@ const dueDateFormat = new Intl.DateTimeFormat("fr-FR", {
   timeZone: "UTC",
 });
 
-const commentDateFormat = new Intl.DateTimeFormat("fr-FR", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
 type TaskCardProps = {
   task: Task;
   projectId: string;
   members: ProjectPerson[];
+  currentUser: User;
 };
 
-export function TaskCard({ task, projectId, members }: TaskCardProps) {
-  const [showComments, setShowComments] = useState(false);
-  const commentsId = useId();
-
+export function TaskCard({ task, projectId, members, currentUser }: TaskCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.top}>
@@ -76,49 +67,7 @@ export function TaskCard({ task, projectId, members }: TaskCardProps) {
         </div>
       )}
 
-      <div className={styles.comments}>
-        <button
-          type="button"
-          className={styles.commentsToggle}
-          aria-expanded={showComments}
-          aria-controls={commentsId}
-          onClick={() => setShowComments((open) => !open)}
-        >
-          Commentaires ({task.comments.length})
-          <Image
-            src="/icons/chevron.svg"
-            alt=""
-            width={16.7071}
-            height={9.06066}
-            className={showComments ? styles.chevronOpen : undefined}
-          />
-        </button>
-
-        <div id={commentsId} hidden={!showComments}>
-          {task.comments.length === 0 ? (
-            <p className={styles.noComment}>Aucun commentaire pour le moment.</p>
-          ) : (
-            <ul className={styles.commentList}>
-              {task.comments.map((comment) => (
-                <li key={comment.id} className={styles.comment}>
-                  <Avatar initials={getInitials(comment.author)} tone="neutral" />
-                  <div className={styles.commentBody}>
-                    <p className={styles.commentMeta}>
-                      <span className={styles.commentAuthor}>
-                        {comment.author.name ?? comment.author.email}
-                      </span>
-                      <time dateTime={comment.createdAt}>
-                        {commentDateFormat.format(new Date(comment.createdAt))}
-                      </time>
-                    </p>
-                    <p className={styles.commentContent}>{comment.content}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
+      <TaskComments task={task} projectId={projectId} currentUser={currentUser} />
     </article>
   );
 }
