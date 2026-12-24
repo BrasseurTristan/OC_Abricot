@@ -40,13 +40,19 @@ export function UserMenu({ initials, logoutAction }: UserMenuProps) {
     };
   }, [isOpen]);
 
+  function handleBlur(event: React.FocusEvent<HTMLDivElement>) {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+      setIsOpen(false);
+    }
+  }
+
   return (
-    <div ref={containerRef} className={styles.container}>
+    <div ref={containerRef} className={styles.container} onBlur={handleBlur}>
       <button
         ref={triggerRef}
         type="button"
         className={styles.trigger}
-        aria-label="Menu du compte"
+        aria-label={`${initials}, menu du compte`}
         aria-expanded={isOpen}
         aria-controls={menuId}
         onClick={() => setIsOpen((open) => !open)}

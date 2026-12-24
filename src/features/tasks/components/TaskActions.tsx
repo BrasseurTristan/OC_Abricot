@@ -21,6 +21,7 @@ export function TaskActions({ task, projectId, members }: TaskActionsProps) {
   const [error, setError] = useState("");
   const [isDeleting, startDeleting] = useTransition();
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const editTitleId = useId();
   const deleteTitleId = useId();
@@ -37,7 +38,7 @@ export function TaskActions({ task, projectId, members }: TaskActionsProps) {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       setIsMenuOpen(false);
-      wrapperRef.current?.querySelector<HTMLElement>("[aria-haspopup]")?.focus();
+      triggerRef.current?.focus();
     }
 
     document.addEventListener("pointerdown", handlePointerDown);
@@ -47,6 +48,28 @@ export function TaskActions({ task, projectId, members }: TaskActionsProps) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isMenuOpen]);
+
+  function handleMenuKeyDown(event: React.KeyboardEvent<HTMLUListElement>) {
+    if (event.key === "Tab") {
+      triggerRef.current?.focus();
+      setIsMenuOpen(false);
+      return;
+    }
+
+    const items = [...event.currentTarget.querySelectorAll<HTMLElement>("[role=menuitem]")];
+    const current = items.findIndex((item) => item === document.activeElement);
+    const last = items.length - 1;
+    let next: number;
+
+    if (event.key === "ArrowDown") next = current === last ? 0 : current + 1;
+    else if (event.key === "ArrowUp") next = current <= 0 ? last : current - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    else return;
+
+    event.preventDefault();
+    items[next].focus();
+  }
 
   function open(next: "edit" | "delete") {
     setIsMenuOpen(false);
@@ -68,6 +91,7 @@ export function TaskActions({ task, projectId, members }: TaskActionsProps) {
   return (
     <div ref={wrapperRef} className={styles.wrapper}>
       <button
+        ref={triggerRef}
         type="button"
         className={styles.trigger}
         aria-label={`Actions de la tâche ${task.title}`}
@@ -80,11 +104,12 @@ export function TaskActions({ task, projectId, members }: TaskActionsProps) {
       </button>
 
       {isMenuOpen && (
-        <ul id={menuId} role="menu" className={styles.menu}>
+        <ul id={menuId} role="menu" className={styles.menu} onKeyDown={handleMenuKeyDown}>
           <li role="none">
             <button
               type="button"
               role="menuitem"
+              tabIndex={-1}
               className={styles.item}
               onClick={() => open("edit")}
             >
@@ -95,6 +120,7 @@ export function TaskActions({ task, projectId, members }: TaskActionsProps) {
             <button
               type="button"
               role="menuitem"
+              tabIndex={-1}
               className={`${styles.item} ${styles.danger}`}
               onClick={() => open("delete")}
             >
