@@ -1,0 +1,46 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8rem var(--space-4);
+}
+
+.fullPage {
+  min-height: 100dvh;
+  padding-block: var(--space-16) var(--space-12);
+}
+
+.logo {
+  height: auto;
+}
+
+.message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  max-width: 32rem;
+  text-align: center;
+}
+
+.code {
+  color: var(--color-brand);
+  font-family: var(--font-heading);
+  font-size: clamp(5rem, 4rem + 5vw, 8rem);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.title {
+  color: var(--color-text);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+}
+
+.description {
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
